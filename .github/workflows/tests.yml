@@ -35,9 +35,14 @@ jobs:
       QT_QPA_PLATFORM: offscreen
     steps:
       - uses: actions/checkout@v4
-      - name: Install test dependencies into QGIS's Python
+      # A venv that still sees QGIS's system packages: pip installs anything newer into the venv
+      # instead of trying to replace Debian-owned packages, and numpy stays at the version
+      # QGIS's GDAL bindings were built against.
+      - name: Install test dependencies next to QGIS's Python
         run: |
-          python3 -m pip --version || (apt-get update && apt-get install -y python3-pip)
-          python3 -m pip install --break-system-packages pytest mock skyfield earthengine-api asf_search "pandas>=2"
+          apt-get update -qq && apt-get install -y -qq python3-venv
+          python3 -m venv --system-site-packages /opt/venv
+          python3 -c "import numpy; print('numpy==' + numpy.__version__)" > /tmp/constraints.txt || true
+          /opt/venv/bin/python -m pip install -c /tmp/constraints.txt pytest mock skyfield earthengine-api asf_search "pandas>=2"
       - name: Test
-        run: python3 -m pytest -q -p no:cacheprovider qgis_plugin/tests
+        run: /opt/venv/bin/python -m pytest -q -p no:cacheprovider qgis_plugin/tests
