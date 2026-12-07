@@ -8,9 +8,13 @@ from urllib.parse import urlparse
 
 import asf_search as asf
 import ee
-import geemap
 import pandas as pd
 import requests
+
+try:
+    import geemap
+except ImportError:  # geemap brings the whole notebook stack; the QGIS plugin runs without it
+    geemap = None
 
 EE_COLLECTION_BY_PRODUCT = {
     "Sentinel-2 L2A (Surface Reflectance)": "COPERNICUS/S2_SR_HARMONIZED",
@@ -120,11 +124,35 @@ def download_ee_rows(rows, download_root, geometry, progress_cb=None):
         if progress_cb:
             progress_cb(i, total, f"Downloading {row['product']} — {row['id']}...")
         img = ee.Image(f"{collection_id}/{row['id']}").clip(geometry)
-        geemap.ee_export_image(
-            img, filename=str(out_path), scale=row["resolution_m"], region=geometry, file_per_band=False
-        )
+        _export_ee_image(img, out_path, row["resolution_m"], geometry)
     if progress_cb:
         progress_cb(total, total, f"Done: {total} row(s) processed.")
+
+
+def _export_ee_image(img, out_path, scale, region):
+    """Write one clipped Earth Engine image to a single multi-band GeoTIFF.
+
+    Uses geemap when it is installed (notebooks, dashboard). Without it, for
+    example inside QGIS, it fetches the GeoTIFF from Earth Engine's
+    getDownloadURL directly. Both are subject to Earth Engine's request-size
+    limit for direct downloads.
+    """
+    if geemap is not None:
+        geemap.ee_export_image(img, filename=str(out_path), scale=scale, region=region, file_per_band=False)
+        return
+    url = img.getDownloadURL({"scale": scale, "region": region, "format": "GEO_TIFF", "filePerBand": False})
+    tmp_path = out_path.with_name(out_path.name + ".part")
+    try:
+        with requests.get(url, stream=True, timeout=300) as r:
+            r.raise_for_status()
+            with open(tmp_path, "wb") as f:
+                for chunk in r.iter_content(chunk_size=1024 * 1024):
+                    if chunk:
+                        f.write(chunk)
+        tmp_path.rename(out_path)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
 
 
 def summarize_downloads(download_root):
