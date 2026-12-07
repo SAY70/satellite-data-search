@@ -94,6 +94,9 @@ def ground_track(sat, ts, t_now, minutes_before=20, minutes_after=100, step_seco
     return segments
 
 
+PASS_COLUMNS = ["satellite", "predicted_datetime_utc", "days_until", "closest_approach_km", "swath_half_width_km"]
+
+
 def orbital_forecast(satellites, ts, t_now, aoi_lat, aoi_lon, forecast_days=30, step_seconds=30):
     """Finds every time each satellite's ground track passes within swath range of the AOI."""
     n_samples = int(forecast_days * 86400 / step_seconds)
@@ -122,4 +125,6 @@ def orbital_forecast(satellites, ts, t_now, aoi_lat, aoi_lon, forecast_days=30, 
                 }
             )
 
+    if not rows:  # no pass within swath range in the window: keep the columns callers read
+        return pd.DataFrame(columns=PASS_COLUMNS)
     return pd.DataFrame(rows).sort_values("predicted_datetime_utc").reset_index(drop=True)
