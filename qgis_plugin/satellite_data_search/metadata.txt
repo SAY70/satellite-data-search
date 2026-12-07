@@ -1,0 +1,26 @@
+[general]
+name=Satellite Data Search
+qgisMinimumVersion=3.28
+qgisMaximumVersion=3.99
+description=Search, download and forecast Sentinel-1/2, Landsat 8/9, NISAR, MODIS and Sentinel-6 acquisitions over an area of interest.
+version=1.1.0
+author=Suraj Yadav, Nuwan Wijewardane, Xin Zhang
+email=surajspce@gmail.com
+
+about=Searches Google Earth Engine and NASA CMR (ASF, LP DAAC, PO.DAAC) for scenes over a polygon layer or the map extent, and adds their footprints as a styled layer with coverage and cloud cover in the attribute table. Selected scenes can be downloaded: Earth Engine products clipped to the AOI, archive products (Sentinel-1, NISAR, HLS, Sentinel-6) as full files with a NASA Earthdata login. For field-campaign planning it forecasts future overpasses from the gap pattern of recent acquisitions over the AOI, and tracks satellites live from CelesTrak TLEs. Uses the same core modules as the satellite-data-search notebooks and dashboard. Needs a free Google Earth Engine project; the Setup tab installs the required Python packages (earthengine-api, pandas 2, skyfield, asf_search) into QGIS's own Python.
+
+tracker=https://github.com/SAY70/satellite-data-search/issues
+repository=https://github.com/SAY70/satellite-data-search
+homepage=https://github.com/SAY70/satellite-data-search/tree/main/qgis_plugin
+
+changelog=
+	1.1.0
+	- First QGIS plugin release: search, download, overpass forecast and live orbit tracking in a dock panel.
+
+tags=remote sensing,earth observation,sentinel-1,sentinel-2,landsat,nisar,modis,sar,earth engine,nasa,overpass,field campaign
+category=Web
+icon=icon.svg
+experimental=True
+deprecated=False
+hasProcessingProvider=no
+server=False
