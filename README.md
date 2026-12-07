@@ -6,7 +6,7 @@
   <a href="https://doi.org/10.5281/zenodo.22837461"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.22837461.svg" alt="DOI"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-0f766e" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/license-GPL--3.0-0f766e" alt="GPL-3.0 License">
-  <img src="https://img.shields.io/badge/tests-70%20passing-2ea043" alt="70 tests passing">
+  <a href="https://github.com/SAY70/satellite-data-search/actions/workflows/tests.yml"><img src="https://github.com/SAY70/satellite-data-search/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
   <img src="https://img.shields.io/badge/built%20with-Streamlit-ff4b4b" alt="Built with Streamlit">
   <img src="https://img.shields.io/badge/Earth%20Engine-supported-34a853" alt="Google Earth Engine">
 </p>
@@ -15,11 +15,12 @@ An end-to-end toolkit for finding, reviewing, and downloading satellite imagery 
 
 Covers **Sentinel-1, Sentinel-2, Landsat 8/9, NISAR, MODIS, and Sentinel-6**, pulling each product from wherever it actually lives - [Google Earth Engine](https://earthengine.google.com/) for what's in its catalog, and each mission's real archive (ASF DAAC, LP DAAC, PO.DAAC via [NASA CMR](https://cmr.earthdata.nasa.gov/)) for what isn't.
 
-Two equivalent ways to use it:
+Three equivalent ways to use it:
 - **An all-in-one interactive dashboard** ([app.py](app.py), built with [Streamlit](https://streamlit.io/))
 - **Six numbered Jupyter notebooks**, one per pipeline stage
+- **A QGIS plugin** ([qgis_plugin/](qgis_plugin/)): search, download, forecast and live orbit tracking in a dock panel, with footprints and downloads added as map layers
 
-Both are backed by the exact same underlying code (`sat_search.py`, `sat_download.py`, `sat_forecast.py`, `sat_orbit.py`, `aoi_export.py`) — there's one implementation of each step, not two.
+All three are backed by the exact same underlying code (`sat_search.py`, `sat_download.py`, `sat_forecast.py`, `sat_orbit.py`, `aoi_export.py`) — there's one implementation of each step, not two.
 
 <p align="center">
   <img src="docs/images/pipeline_overview.svg" alt="Pipeline overview: AOI, Search, Download, Forecast, Live Tracker, GitHub" width="100%">
@@ -126,6 +127,7 @@ sat_forecast.py           # Empirical revisit-pattern forecasting
 sat_orbit.py               # Live TLE-based orbit tracking
 aoi_export.py               # AOI export/import (GeoJSON/KML/KMZ)
 1-6_*.ipynb                  # Notebook version of each pipeline stage
+qgis_plugin/                 # QGIS plugin (dock panel) built on the same modules
 docs/pdf/                    # Guide PDFs (source: docs/generate_guides.py)
 docs/images/                 # README diagrams (source: docs/generate_diagrams.py)
 ```
@@ -185,7 +187,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-70 tests covering the pure logic — revisit-pattern detection, scene filtering, CMR footprint parsing, download path handling, AOI export round-tripping — plus cross-module consistency checks. No network, Earth Engine session, or credentials required.
+Tests cover the pure logic — revisit-pattern detection, scene filtering, CMR footprint parsing, download path handling, AOI export round-tripping — plus cross-module consistency checks. No network, Earth Engine session, or credentials required. CI runs them on every push, together with the QGIS plugin's tests inside QGIS 3.44 and 4.2 (see [qgis_plugin/README.md](qgis_plugin/README.md)).
 
 ## Contributing
 
