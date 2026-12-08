@@ -142,19 +142,6 @@ Version 1.0.0 is archived on Zenodo [@yadav2026satellite], and the repository in
 for a test site near Starkville, Mississippi, step-by-step PDF guides for each stage, and an offline
 test suite with continuous integration.
 
-# AI usage disclosure
-
-<!-- TODO (Suraj): check and complete. It must cover all generative-AI use in the software,
-documentation and paper, including any used before the QGIS plugin was written. -->
-
-The QGIS plugin, its tests, the continuous-integration configuration, the optional-`geemap` change in
-`sat_download`, the empty-forecast fix in `sat_orbit`, and a first draft of this paper were written with
-the assistance of Claude (Anthropic; Claude Opus 5.5) in December 2026. [TODO: list any AI tools used
-for the original toolkit (v1.0.0), its documentation or its PDF guides, and what they were used for.]
-The authors designed the toolkit and its architecture, specified the changes, and reviewed, tested and
-edited all AI-assisted code and text. The plugin was tested inside QGIS 3.34, 3.44 and 4.2, and its
-outputs come from the same core functions that the existing test suite covers.
-
 # Acknowledgements
 
 <!-- TODO (Suraj): add funding sources and grant numbers, and state whether the sponsors had any
